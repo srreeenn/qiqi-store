@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { products } from "@/data/products";
 import ProductCard from "./product-card";
 
@@ -17,10 +18,15 @@ export default function FeaturedProducts() {
 
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {products.map((product) => (
-            <ProductCard
-              key={product.id}
-              product={product}
-            />
+            <Link 
+              key={product.id} 
+              href={`/products/${product.slug}`}
+              className="block transition-transform duration-200 hover:scale-[1.02]"
+            >
+              <ProductCard
+                product={product}
+              />
+            </Link>
           ))}
         </div>
       </div>

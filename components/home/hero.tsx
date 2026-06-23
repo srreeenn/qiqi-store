@@ -1,6 +1,6 @@
 "use client";
-
 import { motion } from "framer-motion";
+import Link from "next/link";
 
 export default function Hero() {
   return (
@@ -14,7 +14,6 @@ export default function Hero() {
         >
           Modern Desi Luxury
         </motion.p>
-
         <motion.h1
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
@@ -25,7 +24,6 @@ export default function Hero() {
           <br />
           Live Contemporary.
         </motion.h1>
-
         <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -35,20 +33,24 @@ export default function Hero() {
           Premium Indian fashion crafted for the modern generation.
           Timeless silhouettes, contemporary elegance.
         </motion.p>
-
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.6 }}
           className="flex justify-center gap-4"
         >
-          <button className="rounded-full bg-black px-8 py-3 text-white transition hover:scale-105">
+          <Link
+            href="/collections?category=Women"
+            className="rounded-full bg-black px-8 py-3 text-white transition hover:scale-105"
+          >
             Shop Women
-          </button>
-
-          <button className="rounded-full border px-8 py-3 transition hover:bg-neutral-100">
+          </Link>
+          <Link
+            href="/collections"
+            className="rounded-full border px-8 py-3 transition hover:bg-neutral-100"
+          >
             Explore Collection
-          </button>
+          </Link>
         </motion.div>
       </div>
     </section>
