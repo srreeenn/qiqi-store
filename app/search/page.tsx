@@ -6,7 +6,7 @@ import ProductCard from "@/components/products/product-card";
 import Link from "next/link";
 import { Search } from "lucide-react";
 
-export default function SearchPage() {
+function SearchContent() {
   const searchParams = useSearchParams();
   const query = searchParams.get("q") || "";
 
@@ -66,4 +66,8 @@ export default function SearchPage() {
       )}
     </div>
   );
+}
+import { Suspense } from "react";
+export default function SearchPage() {
+  return <Suspense><SearchContent /></Suspense>;
 }
