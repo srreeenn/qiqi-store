@@ -2,10 +2,16 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { CheckCircle, Package, Truck, Home } from "lucide-react";
+import { useState, useEffect } from "react";
 
 export default function OrderConfirmationPage() {
-  const orderId = `QQ${Math.floor(100000 + Math.random() * 900000)}`;
+  const [orderId, setOrderId] = useState<string>("");
 
+  useEffect(() => {
+    // Generate the ID only on the client side
+    setOrderId("QQ" + Math.floor(100000 + Math.random() * 900000));
+  }, []);
+  
   return (
     <div className="mx-auto max-w-2xl px-6 py-24 text-center">
       <motion.div
