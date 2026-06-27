@@ -50,12 +50,12 @@ export default function CollectionsPage() {
         </p>
       </div>
 
-      <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mb-10 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <ProductFilters selected={selectedCategory} onSelect={setSelectedCategory} />
         <select
           value={sortBy}
           onChange={(e) => setSortBy(e.target.value)}
-          className="rounded-full border border-neutral-200 px-5 py-2 text-sm uppercase tracking-widest text-neutral-600 outline-none transition hover:border-black"
+          className="w-full rounded-full border border-neutral-200 px-5 py-2 text-sm uppercase tracking-widest text-neutral-600 outline-none transition hover:border-black sm:w-auto"
         >
           {SORT_OPTIONS.map((opt) => (
             <option key={opt.value} value={opt.value}>{opt.label}</option>

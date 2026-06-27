@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 
 export const metadata: Metadata = {
   title: "Our Story | QiQi Store",
@@ -15,19 +16,22 @@ export default function AboutPage() {
         <p className="text-sm uppercase tracking-[0.3em] text-neutral-400">
           Who We Are
         </p>
-        <h1 className="mt-4 text-6xl font-light">Our Story</h1>
+        <h1 className="mt-4 text-4xl font-light sm:text-6xl">Our Story</h1>
       </div>
 
       {/* Story */}
       <div className="space-y-16">
 
+        {/* Section 1 */}
         <div className="grid gap-8 md:grid-cols-2 md:gap-16 items-center">
-          <div className="aspect-square rounded-2xl bg-[#E8DDD0]" />
+          <div className="relative aspect-square overflow-hidden rounded-2xl">
+            <Image src="/images/about-1.jpg" alt="Rooted in Tradition" fill className="object-cover" />
+          </div>
           <div>
             <p className="text-xs uppercase tracking-[0.3em] text-neutral-400 mb-4">
               The Beginning
             </p>
-            <h2 className="text-3xl font-light mb-6">Rooted in Tradition</h2>
+            <h2 className="text-2xl font-light mb-6 sm:text-3xl">Rooted in Tradition</h2>
             <p className="text-neutral-600 leading-relaxed">
               QiQi was born from a simple belief — that Indian fashion deserves
               to be celebrated on the world stage. We started with a small
@@ -37,12 +41,13 @@ export default function AboutPage() {
           </div>
         </div>
 
+        {/* Section 2 */}
         <div className="grid gap-8 md:grid-cols-2 md:gap-16 items-center">
           <div className="order-2 md:order-1">
             <p className="text-xs uppercase tracking-[0.3em] text-neutral-400 mb-4">
               Our Philosophy
             </p>
-            <h2 className="text-3xl font-light mb-6">Contemporary Elegance</h2>
+            <h2 className="text-2xl font-light mb-6 sm:text-3xl">Contemporary Elegance</h2>
             <p className="text-neutral-600 leading-relaxed">
               We believe tradition and modernity are not opposites — they are
               conversation partners. Every piece in our collection is designed
@@ -50,16 +55,21 @@ export default function AboutPage() {
               contemporary lifestyle of the modern Indian.
             </p>
           </div>
-          <div className="aspect-square rounded-2xl bg-[#C9D4C5] order-1 md:order-2" />
+          <div className="relative aspect-square overflow-hidden rounded-2xl order-1 md:order-2">
+            <Image src="/images/about-2.jpg" alt="Contemporary Elegance" fill className="object-cover" />
+          </div>
         </div>
 
+        {/* Section 3 */}
         <div className="grid gap-8 md:grid-cols-2 md:gap-16 items-center">
-          <div className="aspect-square rounded-2xl bg-[#D4C5C0]" />
+          <div className="relative aspect-square overflow-hidden rounded-2xl">
+            <Image src="/images/about-3.webp" alt="Made With Care" fill className="object-cover" />
+          </div>
           <div>
             <p className="text-xs uppercase tracking-[0.3em] text-neutral-400 mb-4">
               Our Craft
             </p>
-            <h2 className="text-3xl font-light mb-6">Made With Care</h2>
+            <h2 className="text-2xl font-light mb-6 sm:text-3xl">Made With Care</h2>
             <p className="text-neutral-600 leading-relaxed">
               Each garment is sourced from skilled artisans across India —
               from the chikankari weavers of Lucknow to the block printers

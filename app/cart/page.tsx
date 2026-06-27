@@ -4,6 +4,7 @@ import { Minus, Plus, Trash2, ShoppingBag, X } from "lucide-react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
+import Image from "next/image";
 
 export default function CartPage() {
   const { items, increment, decrement, removeItem, totalItems, totalPrice } = useCart();
@@ -107,9 +108,16 @@ export default function CartPage() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, x: -20 }}
                 transition={{ duration: 0.2 }}
-                className="flex items-center gap-6 py-6"
+                className="flex flex-wrap items-center gap-4 py-6 sm:flex-nowrap sm:gap-6"
               >
-                <div className="h-24 w-20 flex-shrink-0 rounded-xl bg-neutral-100" />
+              <div className="relative h-24 w-20 flex-shrink-0 overflow-hidden rounded-xl bg-neutral-100">
+                <Image
+                  src={product.image}
+                  alt={product.name}
+                  fill
+                  className="object-cover"
+                />
+              </div>
 
                 <div className="flex-grow">
                   <p className="text-xs uppercase tracking-widest text-neutral-400">
@@ -138,7 +146,7 @@ export default function CartPage() {
                   </button>
                 </div>
 
-                <p className="w-24 text-right font-semibold">
+                <p className="hidden w-24 text-right font-semibold sm:block">
                   ₹{product.price * quantity}
                 </p>
 
@@ -171,9 +179,12 @@ export default function CartPage() {
               <span>₹{totalPrice}</span>
             </div>
           </div>
-          <button className="mt-8 w-full rounded-full bg-black py-4 text-white transition hover:scale-[1.02]">
+          <Link
+              href="/checkout"
+              className="mt-8 block w-full rounded-full bg-black py-4 text-center text-white transition hover:scale-[1.02]"
+          >
             Proceed to Checkout
-          </button>
+          </Link>
           <Link
             href="/"
             className="mt-4 block text-center text-sm text-neutral-500 hover:text-black transition-colors"

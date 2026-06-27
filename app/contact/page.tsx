@@ -21,7 +21,7 @@ export default function ContactPage() {
         <p className="text-sm uppercase tracking-[0.3em] text-neutral-400">
           Get In Touch
         </p>
-        <h1 className="mt-4 text-6xl font-light">Contact Us</h1>
+        <h1 className="mt-4 text-4xl font-light sm:text-6xl">Contact Us</h1>
       </div>
 
       <div className="grid gap-16 md:grid-cols-2">

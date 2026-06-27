@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { products } from "@/data/products";
 import { Product } from "@/types/product";
 import Link from "next/link";
+import ProductImage from "@/components/products/product-image";
 
 export default function SearchBar({ onClose }: { onClose: () => void }) {
   const [query, setQuery] = useState("");
@@ -84,14 +85,14 @@ export default function SearchBar({ onClose }: { onClose: () => void }) {
                       onClick={onClose}
                       className="flex items-center gap-4 rounded-xl p-3 hover:bg-neutral-50 transition-colors"
                     >
-                      <div
-                        className="h-14 w-12 flex-shrink-0 rounded-lg"
-                        style={{
-                          backgroundColor: ["#E8DDD0","#C9D4C5","#D4C5C0","#C5C9D4","#D4CFC5","#C5D4CE"][
-                            parseInt(product.id) % 6
-                          ],
-                        }}
-                      />
+                      <div className="h-14 w-12 flex-shrink-0 rounded-lg overflow-hidden">
+                        <ProductImage
+                          src={product.image}
+                          alt={product.name}
+                          id={product.id}
+                          className="!aspect-auto h-full w-full"
+                        />
+                      </div>
                       <div>
                         <p className="text-xs uppercase tracking-widest text-neutral-400">
                           {product.category}
