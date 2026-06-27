@@ -11,8 +11,8 @@ export interface CartState {
 }
 
 export type CartAction =
-  | { type: "ADD_ITEM"; product: Product }
-  | { type: "REMOVE_ITEM"; productId: string }
-  | { type: "INCREMENT"; productId: string }
-  | { type: "DECREMENT"; productId: string }
+  | { type: "ADD_ITEM"; product: Product; size: string }
+  | { type: "REMOVE_ITEM"; productId: string; size: string }
+  | { type: "INCREMENT"; productId: string; size: string }
+  | { type: "DECREMENT"; productId: string; size: string }
   | { type: "CLEAR_CART" };
