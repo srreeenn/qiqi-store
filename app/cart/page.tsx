@@ -67,7 +67,7 @@ export default function CartPage() {
               <p className="mt-3 text-sm text-neutral-500">
                 Are you sure you want to remove{" "}
                 <span className="font-medium text-black">
-                  {productToRemove.name}
+                  {productToRemove.product.name}
                 </span>{" "}
                 from your cart?
               </p>
