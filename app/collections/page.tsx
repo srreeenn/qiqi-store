@@ -6,6 +6,7 @@ import ProductCard from "@/components/products/product-card";
 import ProductFilters from "@/components/products/product-filters";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
+import { Suspense } from "react";
 
 const SORT_OPTIONS = [
   { label: "Default", value: "default" },
@@ -14,7 +15,7 @@ const SORT_OPTIONS = [
   { label: "Name: A to Z", value: "name-asc" },
 ];
 
-export default function CollectionsPage() {
+function CollectionsContent() {
   const searchParams = useSearchParams();
   const [ selectedCategory, setSelectedCategory] = useState(
     searchParams.get("category") || "All"
@@ -63,6 +64,14 @@ export default function CollectionsPage() {
         </select>
       </div>
 
+      function CollectionsContent() {
+        return (
+          <Suspense>
+            <CollectionsContent />
+          </Suspense>
+        );
+      }
+
       <AnimatePresence mode="wait">
         {filtered.length === 0 ? (
           <motion.div
@@ -103,4 +112,8 @@ export default function CollectionsPage() {
       </AnimatePresence>
     </div>
   );
+}
+import { Suspense } from "react";
+export default function CollectionsPage() {
+  return <Suspense><CollectionsContent /></Suspense>;
 }
