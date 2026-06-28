@@ -1,6 +1,7 @@
 "use client";
 import { createContext, useContext, useReducer, ReactNode } from "react";
 import { Product } from "@/types/product";
+import { usePersistedReducer } from "@/hooks/use-persisted-reducer";
 
 interface WishlistState {
   items: Product[];
@@ -36,7 +37,7 @@ interface WishlistContextType {
 const WishlistContext = createContext<WishlistContextType | null>(null);
 
 export function WishlistProvider({ children }: { children: ReactNode }) {
-  const [state, dispatch] = useReducer(wishlistReducer, { items: [] });
+  const [state, dispatch] = usePersistedReducer(wishlistReducer, { items: [] }, "qiqi-wishlist");
 
   return (
     <WishlistContext.Provider

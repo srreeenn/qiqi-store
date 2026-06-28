@@ -1,7 +1,7 @@
 "use client";
 import { createContext, useContext, useReducer, ReactNode } from "react";
 import { CartState, CartAction, CartItem } from "@/types/cart";
-import { Product } from "@/types/product";
+import { usePersistedReducer } from "@/hooks/use-persisted-reducer";
 
 const cartReducer = (state: CartState, action: CartAction): CartState => {
   switch (action.type) {
@@ -67,7 +67,7 @@ interface CartContextType {
 const CartContext = createContext<CartContextType | null>(null);
 
 export function CartProvider({ children }: { children: ReactNode }) {
-  const [state, dispatch] = useReducer(cartReducer, { items: [] });
+  const [state, dispatch] = usePersistedReducer(cartReducer, { items: [] }, "qiqi-cart");
 
   const totalItems = state.items.reduce((sum, i) => sum + i.quantity, 0);
   const totalPrice = state.items.reduce(
