@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback} from "react";
 import Link from "next/link";
 import { ShoppingBag, Heart, Search, Menu, X } from "lucide-react";
 import { useCart } from "@/context/cart-context";
@@ -8,6 +8,7 @@ import { useWishlist } from "@/context/wishlist-context";
 import { AnimatePresence, motion } from "framer-motion";
 import SearchBar from "./search-bar";
 import { Easing } from "framer-motion";
+import { usePathname }from "next/navigation";
 
 const ease: Easing = [0.22, 1, 0.36, 1];
 
@@ -15,7 +16,7 @@ const NAV_LINKS = [
   { label: "Collections", href: "/collections" },
   { label: "Women", href: "/collections?category=Women" },
   { label: "Men", href: "/collections?category=Men" },
-  { label: "Modern Desi", href: "/collections?category=Modern Desi" },
+  { label: "Modern Desi", href: "/collections?category=Modern%20Desi" },
 ];
 
 const Navbar = () => {
@@ -24,6 +25,15 @@ const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+
+  
+  const pathname = usePathname();
+  const handleCloseSearchBar = useCallback(() => setSearchOpen(false), []);
+  useEffect(() => {
+    setMenuOpen(false);
+    setSearchOpen(false);
+  }, [pathname]);
+
 
   // Scroll-aware background
   useEffect(() => {
@@ -125,6 +135,7 @@ const Navbar = () => {
             className="md:hidden text-gray-900"
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
           >
             <AnimatePresence mode="wait" initial={false}>
               {menuOpen ? (
