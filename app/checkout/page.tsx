@@ -7,7 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Check } from "lucide-react";
 import Link from "next/link";
 
-const ease = [0.22, 1, 0.36, 1] as const;
+const ease: import("framer-motion").Easing = [0.22, 1, 0.36, 1];
 const STEPS = ["Shipping", "Payment", "Review"];
 const COD_FEE = 49;
 

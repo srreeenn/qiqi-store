@@ -5,19 +5,24 @@ import AddToCartButton from "./add-to-cart-button";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import { useCallback } from "react";
 
-const SIZES = ["XS", "S", "M", "L", "XL"];
+const SIZES = ["XS", "S", "M", "L", "XL"] as const;
+type Size = typeof SIZES[number];
+
 
 export default function ProductOptions({ product }: { product: Product }) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const selectedSize = searchParams.get("size");
+
+  const rawSize = searchParams.get("size");
+  const selectedSize: Size | null = SIZES.includes(rawSize as Size)
+    ? (rawSize as Size)
+    : null;
 
   const setSize = useCallback(
     (size: string) => {
       const params = new URLSearchParams(searchParams.toString());
       params.set("size", size);
-      // replace — don't push a new history entry on every size tap
       router.replace(`${pathname}?${params.toString()}`, { scroll: false });
     },
     [router, pathname, searchParams]

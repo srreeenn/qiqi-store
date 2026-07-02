@@ -7,7 +7,7 @@ import ProductOptions from "@/components/products/product-options";
 import Recommendations from "@/components/products/recommendations";
 
 // Shared easing — consistent with the rest of the app
-const ease = [0.22, 1, 0.36, 1] as const;
+const ease: import("framer-motion").Easing = [0.22, 1, 0.36, 1];
 
 // Factory — keeps each element's variant DRY
 function fadeUp(delay: number) {

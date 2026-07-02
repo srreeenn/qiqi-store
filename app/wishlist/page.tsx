@@ -8,7 +8,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import ProductImage from "@/components/products/product-image";
 
-const ease = [0.22, 1, 0.36, 1] as const;
+const ease: import("framer-motion").Easing = [0.22, 1, 0.36, 1];
 const SIZES = ["XS", "S", "M", "L", "XL"];
 
 const container = {

@@ -7,8 +7,9 @@ import { useCart } from "@/context/cart-context";
 import { useWishlist } from "@/context/wishlist-context";
 import { AnimatePresence, motion } from "framer-motion";
 import SearchBar from "./search-bar";
+import { Easing } from "framer-motion";
 
-const ease = [0.22, 1, 0.36, 1];
+const ease: Easing = [0.22, 1, 0.36, 1];
 
 const NAV_LINKS = [
   { label: "Collections", href: "/collections" },
@@ -87,7 +88,7 @@ const Navbar = () => {
                   initial={{ scale: 0, opacity: 0 }}
                   animate={{ scale: [0, 1.4, 1], opacity: 1 }}
                   exit={{ scale: 0, opacity: 0 }}
-                  transition={{ duration: 0.35, ease }}
+                  transition={{ duration: 0.35, ease: ease as Easing}}
                   className="absolute -top-2 -right-2 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-[10px] text-white"
                 >
                   {wishlistCount}
@@ -110,7 +111,7 @@ const Navbar = () => {
                   initial={{ scale: 0, opacity: 0 }}
                   animate={{ scale: [0, 1.4, 1], opacity: 1 }}
                   exit={{ scale: 0, opacity: 0 }}
-                  transition={{ duration: 0.35, ease }}
+                  transition={{ duration: 0.35, ease: ease as Easing }}
                   className="absolute -top-2 -right-2 flex h-4 w-4 items-center justify-center rounded-full bg-black text-[10px] text-white"
                 >
                   {totalItems}
@@ -132,7 +133,7 @@ const Navbar = () => {
                   initial={{ opacity: 0, rotate: -45 }}
                   animate={{ opacity: 1, rotate: 0 }}
                   exit={{ opacity: 0, rotate: 45 }}
-                  transition={{ duration: 0.2, ease }}
+                  transition={{ duration: 0.2, ease: ease as Easing }}
                 >
                   <X className="h-5 w-5" />
                 </motion.div>
@@ -142,7 +143,7 @@ const Navbar = () => {
                   initial={{ opacity: 0, rotate: 45 }}
                   animate={{ opacity: 1, rotate: 0 }}
                   exit={{ opacity: 0, rotate: -45 }}
-                  transition={{ duration: 0.2, ease }}
+                  transition={{ duration: 0.2, ease: ease as Easing }}
                 >
                   <Menu className="h-5 w-5" />
                 </motion.div>
@@ -166,7 +167,7 @@ const Navbar = () => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.35, ease }}
+            transition={{ duration: 0.35, ease: ease as Easing }}
             className="overflow-hidden md:hidden border-b border-gray-100 bg-white"
           >
             <motion.div
@@ -183,7 +184,7 @@ const Navbar = () => {
                   key={link.href}
                   variants={{
                     hidden: { opacity: 0, x: -12 },
-                    show: { opacity: 1, x: 0, transition: { duration: 0.3, ease } },
+                    show: { opacity: 1, x: 0, transition: { duration: 0.3, ease: ease as Easing } },
                   }}
                 >
                   <Link

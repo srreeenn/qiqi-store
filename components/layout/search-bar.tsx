@@ -9,7 +9,7 @@ import { Product } from "@/types/product";
 import Link from "next/link";
 import ProductImage from "@/components/products/product-image";
 
-const ease = [0.22, 1, 0.36, 1] as const;
+const ease: import("framer-motion").Easing = [0.22, 1, 0.36, 1];
 
 const container = {
   hidden: {},

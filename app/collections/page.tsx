@@ -6,7 +6,7 @@ import { products } from "@/data/products";
 import ProductCard from "@/components/products/product-card";
 import ProductFilters from "@/components/products/product-filters";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, Easing } from "framer-motion";
 
 const SORT_OPTIONS = [
   { label: "Default", value: "default" },
@@ -31,7 +31,7 @@ const item = {
     y: 0,
     transition: {
       duration: 0.5,
-      ease: [0.22, 1, 0.36, 1],
+      ease: [0.22, 1, 0.36, 1] as [number, number, number, number]
     },
   },
 };

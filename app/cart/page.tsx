@@ -7,7 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import Image from "next/image";
 
-const ease = [0.22, 1, 0.36, 1] as const;
+const ease: import("framer-motion").Easing = [0.22, 1, 0.36, 1];
 
 const container = {
   hidden: {},

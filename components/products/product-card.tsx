@@ -42,10 +42,7 @@ export default function ProductCard({ product }: ProductCardProps) {
           className="absolute right-4 top-4 z-10 rounded-full bg-white/80 backdrop-blur-sm p-2 shadow"
           aria-label={wishlisted ? "Remove from wishlist" : "Add to wishlist"}
         >
-          <motion.div
-            animate={wishlisted ? { scale: [1, 1.5, 1] } : { scale: 1 }}
-            transition={{ duration: 0.35, ease: "easeOut" }}
-          >
+          <motion.div key={wishlisted ? "wishlisted" : "not-wishlisted"}>
             <Heart
               className={`h-4 w-4 transition-colors duration-200 ${
                 wishlisted ? "fill-red-500 text-red-500" : "text-neutral-600"

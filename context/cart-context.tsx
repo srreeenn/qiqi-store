@@ -1,6 +1,7 @@
 "use client";
 import { createContext, useContext, useReducer, ReactNode } from "react";
 import { CartState, CartAction, CartItem } from "@/types/cart";
+import { Product } from "@/types/product";
 import { usePersistedReducer } from "@/hooks/use-persisted-reducer";
 
 const cartReducer = (state: CartState, action: CartAction): CartState => {
